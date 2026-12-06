@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Unreleased
+
+### Fixes
+
+- Fix keyword conversion to string in inline expressions
+
 ## 1.4.9
 
 ### Fixes

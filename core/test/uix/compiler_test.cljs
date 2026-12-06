@@ -79,14 +79,18 @@
 (deftest test-keyword-attrs-value
   (is (= (as-string ($ :p {:title :hello}))
          (as-string ($ :p {:title "hello"}))))
-  (let [x :hello]
+  (let [x (identity :hello)]
     (is (= (as-string ($ :p {:title x}))
            (as-string ($ :p {:title "hello"})))))
+  (is (= (as-string ($ :p {:title (identity :hello)}))
+         (as-string ($ :p {:title "hello"}))))
   (is (= (as-string ($ :p {:style {:text-align :center}}))
          (as-string ($ :p {:style {:text-align "center"}}))))
-  (let [x :center]
+  (let [x (identity :center)]
     (is (= (as-string ($ :p {:style {:text-align x}}))
-           (as-string ($ :p {:style {:text-align "center"}}))))))
+           (as-string ($ :p {:style {:text-align "center"}})))))
+  (is (= (as-string ($ :p {:style {:text-align (identity :center)}}))
+         (as-string ($ :p {:style {:text-align "center"}})))))
 
 (uix.core/defui key-tester []
   ($ :div {}
