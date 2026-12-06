@@ -86,7 +86,7 @@
    (cond
      (= :children v) v
      (str/starts-with? (name k) "on-") v
-     (symbol? v) `(keyword->string ~v)
+     (or (symbol? v) (list? v)) `(keyword->string ~v)
      :else v)))
 
 (defn convert-values [m]
